@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2d89ef">
+  <title>Aquapic – 40 % pour les salariés des entreprises du quartier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu: #2d89ef;
+      --marine: #0b3c5d;
+      --ciel: #e8f2fd;
+      --corail: #ff6b3d;
+      --texte: #17324a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Poppins", system-ui, sans-serif;
+      color: var(--texte);
+      background: #dfeaf5;
+      line-height: 1.55;
+      font-size: 1rem;
+    }
+    /* Format téléphone : colonne de 430 px maximum, centrée sur grand écran */
+    .page {
+      max-width: 430px;
+      margin: 0 auto;
+      background: #fff;
+      min-height: 100vh;
+      padding-bottom: 5.5rem;
+      box-shadow: 0 0 30px rgba(11, 60, 93, 0.15);
+    }
+    h1, h2, h3 { line-height: 1.2; }
+    section { padding: 2rem 1.25rem; }
+    h2 { font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--marine); }
+
+    /* ---------- En-tête ---------- */
+    .hero {
+      color: #fff;
+      text-align: center;
+      padding: 2.5rem 1.25rem 2rem;
+      background:
+        linear-gradient(rgba(11, 60, 93, 0.5), rgba(11, 60, 93, 0.88)),
+        url("https://aquapic.fr/img/activites-aquatiques-nautiques-bg.jpg") center / cover,
+        var(--marine);
+    }
+    .logo { font-size: 2.6rem; font-weight: 700; letter-spacing: 0.01em; }
+    .sous-titre { font-size: 0.95rem; opacity: 0.9; margin-top: 0.2rem; }
+    .promo {
+      margin: 1.8rem auto 1.2rem;
+      background: var(--corail);
+      width: 9.5rem; height: 9.5rem;
+      border-radius: 50%;
+      display: grid; place-content: center;
+      transform: rotate(-5deg);
+    }
+    .promo strong { font-size: 3rem; font-weight: 700; line-height: 1; }
+    .promo span { font-size: 0.9rem; font-weight: 600; }
+    .hero h1 { font-size: 1.5rem; font-weight: 700; }
+    .hero p { margin-top: 0.6rem; font-size: 0.95rem; }
+
+    /* ---------- Étapes ---------- */
+    .etapes { list-style: none; display: grid; gap: 0.9rem; }
+    .etapes li { display: flex; gap: 0.9rem; align-items: flex-start; }
+    .num {
+      flex: none;
+      width: 2.2rem; height: 2.2rem;
+      border-radius: 50%;
+      background: var(--bleu); color: #fff;
+      display: grid; place-content: center;
+      font-weight: 700;
+    }
+    .etapes b { display: block; }
+
+    /* ---------- Activités ---------- */
+    .activites { background: var(--ciel); }
+    .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .carte { background: #fff; border-radius: 14px; overflow: hidden; }
+    .carte svg, .carte img { display: block; width: 100%; height: auto; }
+    .carte h3 { font-size: 0.95rem; padding: 0.6rem 0.7rem 0.1rem; color: var(--marine); }
+    .carte p { font-size: 0.8rem; padding: 0 0.7rem 0.8rem; }
+    .note { font-size: 0.85rem; margin-top: 1rem; }
+
+    /* ---------- Lieu ---------- */
+    .lieu ul { list-style: none; display: grid; gap: 0.6rem; }
+    .lieu li { padding-left: 1.1rem; position: relative; }
+    .lieu li::before {
+      content: ""; position: absolute; left: 0; top: 0.55em;
+      width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--bleu);
+    }
+    .lien { color: var(--bleu); font-weight: 600; }
+    .lien:focus-visible, .bouton:focus-visible { outline: 3px solid var(--marine); outline-offset: 3px; }
+
+    footer {
+      background: var(--marine); color: #cfe3f5;
+      text-align: center; font-size: 0.85rem; padding: 1.6rem 1.25rem;
+    }
+    footer a { color: #fff; }
+
+    /* ---------- Barre de réservation fixe ---------- */
+    .barre {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      background: #fff;
+      padding: 0.8rem 1.25rem calc(0.8rem + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -4px 14px rgba(11, 60, 93, 0.15);
+    }
+    .bouton {
+      display: block; text-align: center; text-decoration: none;
+      background: var(--corail); color: #fff;
+      font-weight: 700; padding: 0.9rem 1rem; border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Vagues réutilisées dans les illustrations -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="vagues" viewBox="0 0 160 120">
+      <path d="M0 78q10-8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#2d89ef"/>
+      <path d="M0 96q10-8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0V120H0z" fill="#0b3c5d" opacity="0.45"/>
+    </symbol>
+  </svg>
+
+  <div class="page">
+
+    <header class="hero">
+      <div class="logo">Aquapic</div>
+      <p class="sous-titre">Activités aquatiques et nautiques</p>
+      <div class="promo"><strong>-40 %</strong><span>sur les cours</span></div>
+      <h1>Salariés des entreprises du quartier : la piscine à prix réduit</h1>
+      <p>Profitez de nos bassins d’eau chauffée à 32 °C, avant, pendant ou après votre journée de travail.</p>
+    </header>
+
+    <section>
+      <h2>Comment en profiter ?</h2>
+      <!-- MODIFIEZ LES ÉTAPES SELON VOS CONDITIONS -->
+      <ol class="etapes">
+        <li><span class="num">1</span><div><b>Choisissez une activité</b>Aquagym, aquabike, école de natation…</div></li>
+        <li><span class="num">2</span><div><b>Contactez-nous</b>Indiquez le nom de votre entreprise.</div></li>
+      </ol>
+      <p class="note">Offre valable jusqu’au <strong>31 JANVIER 2027</strong>.</p>
+    </section>
+
+    <section class="activites">
+      <h2>Nos activités en piscine</h2>
+      <div class="grille">
+
+        <!-- Pour une vraie photo : remplacez le bloc <svg>…</svg> d’une carte par
+             <img src="photo.jpg" alt="Description"> -->
+        <article class="carte">
+          <img src="https://aquapic.fr/img/aquagym-bg.jpg" alt="Description"> -->
+            <rect width="160" height="120" fill="#cfe6fb"/>
+            <circle cx="58" cy="56" r="10" fill="#f2c6a0"/><circle cx="102" cy="56" r="10" fill="#d9a077"/>
+            <path d="M48 53q10-14 20 0z" fill="#17324a"/><path d="M92 53q10-14 20 0z" fill="#ff6b3d"/>
+            <path d="M58 70L40 44M58 70L76 44M102 70L84 44M102 70L120 44" stroke="#f2c6a0" stroke-width="5" stroke-linecap="round"/>
+            <use href="#vagues" width="160" height="120"/>
+          </svg>
+          <h3>Aquagym</h3>
+          <p>Dont aquagym prénatale.</p>
+        </article>
+
+        <article class="carte">
+          <img src="https://aquapic.fr/img/aquadance-aquazumba-bg.jpg" alt="Description"> -->
+            <rect width="160" height="120" fill="#cfe6fb"/>
+            <circle cx="70" cy="56" r="10" fill="#f2c6a0"/>
+            <path d="M60 53q10-14 20 0z" fill="#ff6b3d"/>
+            <path d="M70 70L48 54M70 70L96 46" stroke="#f2c6a0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="124" cy="36" r="6" fill="#0b3c5d"/><path d="M130 36V14l12 4" stroke="#0b3c5d" stroke-width="3" fill="none"/>
+            <use href="#vagues" width="160" height="120"/>
+          </svg>
+          <h3>Aquadance et Aquazumba</h3>
+          <p>Avec vidéo et son.</p>
+        </article>
+
+        <article class="carte">
+          <img src="https://aquapic.fr/img/aquabike-bg.jpg" alt="Description"> -->
+            <rect width="160" height="120" fill="#cfe6fb"/>
+            <circle cx="80" cy="34" r="10" fill="#f2c6a0"/>
+            <path d="M70 31q10-14 20 0z" fill="#17324a"/>
+            <path d="M80 46L80 66M80 52L104 62" stroke="#f2c6a0" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104 62L104 80M80 66L66 82" stroke="#0b3c5d" stroke-width="4" stroke-linecap="round"/>
+            <use href="#vagues" width="160" height="120"/>
+          </svg>
+          <h3>Aquabike</h3>
+          <p>Un effort tonique, sans impact.</p>
+        </article>
+
+        <article class="carte">
+          <img src="https://aquapic.fr/img/ecole-natation-bg.jpg" alt="Description"> -->
+            <rect width="160" height="120" fill="#cfe6fb"/>
+            <circle cx="104" cy="66" r="10" fill="#f2c6a0"/>
+            <path d="M94 63q10-14 20 0z" fill="#0b3c5d"/>
+            <path d="M98 72Q70 36 40 70" fill="none" stroke="#f2c6a0" stroke-width="5" stroke-linecap="round"/>
+            <use href="#vagues" width="160" height="120"/>
+          </svg>
+          <h3>École de natation</h3>
+          <p>Pour apprendre ou se perfectionner.</p>
+        </article>
+
+      </div>
+      <p class="note">Toutes les activités sur <a class="lien" href="https://aquapic.fr">aquapic.fr</a></p>
+    </section>
+
+    <section class="lieu">
+      <h2>Où notre offre est disponible ?</h2>
+      <!-- MODIFIEZ / SUPPRIMEZ LES PISCINES SELON VOTRE OFFRE -->
+      <ul>
+    
+        <li><b>Piscine Adages – Fontaines d’Ô</b><br>1490 rue de Saint-Priest, 34090 Montpellier</li>
+      </ul>
+    </section>
+
+    <footer>
+      
+      <p><a href="https://aquapic.fr">aquapic.fr</a></p>
+    </footer>
+
+  </div>
+
+  <!-- MODIFIEZ LE NUMÉRO DE TÉLÉPHONE (2 endroits : le lien et le texte) -->
+  <div class="barre">
+    <a class="bouton" href="tel:+33400000000">Réserver : 06 60 46 57 56</a>
+  </div>
+
+</body>
+</html>
